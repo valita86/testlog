@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TestLog</title>
+  <meta name="description" content="Log mobile app tests and generate PDF or Excel reports, even offline.">
+  <meta name="theme-color" content="#f5f6f9">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="TestLog">
+  <script>
+    // Apply the theme before first paint to avoid a white flash in dark mode.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('testlog.theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to content</a>
+  <div id="app"></div>
+
+  <!-- Bug editor sheet -->
+  <dialog id="bugSheet" class="sheet" aria-labelledby="bugSheetTitle"><div class="sheet-inner"></div></dialog>
+  <!-- Report preview -->
+  <dialog id="reportSheet" class="sheet sheet-wide" aria-labelledby="reportSheetTitle"><div class="sheet-inner"></div></dialog>
+  <!-- Confirmations -->
+  <dialog id="confirmSheet" class="confirm" aria-labelledby="confirmTitle"><div class="sheet-inner"></div></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <noscript>TestLog needs JavaScript to work.</noscript>
+  <script src="i18n.js"></script>
+  <script src="reports.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
